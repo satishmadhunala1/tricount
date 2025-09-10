@@ -18,6 +18,9 @@ import {
   Share2,
   Download,
 } from "lucide-react";
+import Header from "../components/Layouts/Header";
+import Footer from "../components/Layouts/Footer";
+import "../App.css";
 import axios from "axios";
 import { jsPDF } from "jspdf";
 
@@ -63,8 +66,8 @@ const ExpenseTracker = () => {
     const fetchData = async () => {
       try {
         const [expensesRes, membersRes] = await Promise.all([
-          axios.get("http://localhost:5000/api/expenses"),
-          axios.get("http://localhost:5000/api/members"),
+          axios.get("https://superapploginbackend.onrender.com/api/expenses"),
+          axios.get("https://superapploginbackend.onrender.com/api/members"),
         ]);
         console.log("Fetched expenses:", expensesRes.data); // Debug log
         setExpenses(expensesRes.data);
@@ -185,7 +188,7 @@ const ExpenseTracker = () => {
     e.preventDefault();
     if (!newMemberName.trim()) return;
     try {
-      const response = await axios.post("http://localhost:5000/api/members", {
+      const response = await axios.post("https://superapploginbackend.onrender.com/api/members", {
         name: newMemberName.trim(),
       });
       setMembers([...members, response.data]);
@@ -225,7 +228,7 @@ const ExpenseTracker = () => {
     try {
       if (editingExpense) {
         const response = await axios.put(
-          `http://localhost:5000/api/expenses/${editingExpense._id}`,
+          `https://superapploginbackend.onrender.com/api/expenses/${editingExpense._id}`,
           expenseData
         );
         setExpenses(
@@ -235,7 +238,7 @@ const ExpenseTracker = () => {
         );
       } else {
         const response = await axios.post(
-          "http://localhost:5000/api/expenses",
+          "https://superapploginbackend.onrender.com/api/expenses",
           expenseData
         );
         setExpenses([...expenses, response.data]);
@@ -261,7 +264,7 @@ const ExpenseTracker = () => {
   // Delete an expense
   const handleDeleteExpense = async (id) => {
     try {
-      await axios.delete(`http://localhost:5000/api/expenses/${id}`);
+      await axios.delete(`https://superapploginbackend.onrender.com/api/expenses/${id}`);
       setExpenses(expenses.filter((exp) => exp._id !== id));
       setEditingExpense(null);
       setShowAddExpense(false);
@@ -465,6 +468,8 @@ ${expense.participants
 
   return (
     <>
+          <Header />
+
       <div className="min-h-screen max-w-7xl mx-auto pt-30">
         {/* Hero Section */}
         <div className="relative">
@@ -1451,6 +1456,8 @@ ${expense.participants
           </>
         )}
       </div>
+            <Footer />
+
     </>
   );
 };
